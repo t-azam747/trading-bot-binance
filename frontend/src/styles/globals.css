@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #070b14;
+  color: #f0f0f5;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Remove number input arrows ── */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ── Custom glow utilities ── */
+@layer utilities {
+  .glow-buy {
+    box-shadow: 0 0 24px rgba(0, 212, 164, 0.25);
+  }
+  .glow-sell {
+    box-shadow: 0 0 24px rgba(255, 68, 102, 0.25);
+  }
+  .glow-brand {
+    box-shadow: 0 0 20px rgba(79, 119, 255, 0.2);
+  }
+  .card {
+    @apply bg-surface-800 border border-white/5 rounded-xl;
+  }
+  .input-base {
+    @apply w-full bg-surface-700 border border-white/10 rounded-lg px-4 py-3
+      text-white font-mono placeholder:text-slate-600
+      focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20
+      transition-all;
+  }
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.25s ease-out both;
+}

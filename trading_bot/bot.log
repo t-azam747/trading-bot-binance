@@ -1,0 +1,69 @@
+[2026-02-20 21:34:22] [INFO    ] [bot.logging_config] Logging initialised — file: /Users/tousifazam/dev/trading-bot-binance/trading_bot/bot.log
+[2026-02-20 22:24:51] [INFO    ] [bot.logging_config] Logging initialised — file: /Users/tousifazam/dev/trading-bot-binance/trading_bot/bot.log
+[2026-02-20 22:26:14] [INFO    ] [server] API /order | BUY BTCUSDT LIMIT qty=1.0 price=100000.0 stop=None
+[2026-02-20 22:26:14] [INFO    ] [bot.client] BinanceClient initialised (base_url=https://testnet.binancefuture.com)
+[2026-02-20 22:26:14] [INFO    ] [bot.orders] LIMIT order | BUY BTCUSDT qty=1.000000 @ price=100000.0000
+[2026-02-20 22:26:14] [INFO    ] [bot.client] Placing order | symbol=BTCUSDT side=BUY type=LIMIT qty=1.0
+[2026-02-20 22:26:14] [DEBUG   ] [bot.client] → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'timeInForce': 'GTC', 'quantity': 1.0, 'price': 100000.0, 'timestamp': 1771606574670, 'recvWindow': 5000}
+[2026-02-20 22:26:14] [DEBUG   ] [urllib3.connectionpool] Starting new HTTPS connection (1): testnet.binancefuture.com:443
+[2026-02-20 22:26:15] [DEBUG   ] [urllib3.connectionpool] https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/11" 401 69
+[2026-02-20 22:26:15] [DEBUG   ] [bot.client] ← POST https://testnet.binancefuture.com/fapi/v1/order | status=401 | body={"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:26:15] [ERROR   ] [bot.client] HTTP error 401 for https://testnet.binancefuture.com/fapi/v1/order: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:26:15] [ERROR   ] [server] Unexpected error in POST /order
+Traceback (most recent call last):
+  File "/Users/tousifazam/dev/trading-bot-binance/trading_bot/server.py", line 127, in place_order
+    resp = place_limit_order(client, req.symbol, req.side, req.quantity, req.price)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tousifazam/dev/trading-bot-binance/trading_bot/bot/orders.py", line 142, in place_limit_order
+    response = client.new_order(payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tousifazam/dev/trading-bot-binance/trading_bot/bot/client.py", line 226, in new_order
+    return self._request("POST", "/fapi/v1/order", params=params, signed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tousifazam/dev/trading-bot-binance/trading_bot/bot/client.py", line 155, in _request
+    response.raise_for_status()
+  File "/opt/anaconda3/lib/python3.12/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://testnet.binancefuture.com/fapi/v1/order
+[2026-02-20 22:28:39] [INFO    ] [bot.logging_config] Logging initialised — file: /Users/tousifazam/dev/trading-bot-binance/trading_bot/bot.log
+[2026-02-20 22:28:53] [INFO    ] [bot.logging_config] Logging initialised — file: /Users/tousifazam/dev/trading-bot-binance/trading_bot/bot.log
+[2026-02-20 22:29:15] [INFO    ] [server] API /order | BUY BTCUSDT STOP qty=1.0 price=100000.0 stop=49000.0
+[2026-02-20 22:29:15] [INFO    ] [bot.client] BinanceClient initialised (base_url=https://testnet.binancefuture.com)
+[2026-02-20 22:29:15] [INFO    ] [bot.orders] STOP-LIMIT order | BUY BTCUSDT qty=1.000000 stopPrice=49000.0000 limitPrice=100000.0000
+[2026-02-20 22:29:15] [INFO    ] [bot.client] Placing order | symbol=BTCUSDT side=BUY type=STOP qty=1.0
+[2026-02-20 22:29:15] [DEBUG   ] [bot.client] → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'timeInForce': 'GTC', 'quantity': 1.0, 'price': 100000.0, 'stopPrice': 49000.0, 'timestamp': 1771606755353, 'recvWindow': 5000}
+[2026-02-20 22:29:15] [DEBUG   ] [urllib3.connectionpool] Starting new HTTPS connection (1): testnet.binancefuture.com:443
+[2026-02-20 22:29:16] [DEBUG   ] [urllib3.connectionpool] https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/11" 401 69
+[2026-02-20 22:29:16] [DEBUG   ] [bot.client] ← POST https://testnet.binancefuture.com/fapi/v1/order | status=401 | body={"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:29:16] [ERROR   ] [bot.client] HTTP error 401 for https://testnet.binancefuture.com/fapi/v1/order: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:29:16] [ERROR   ] [server] HTTP 401 from Binance: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:34:26] [INFO    ] [server] API /order | BUY BTCUSDT STOP qty=1.0 price=100000.0 stop=49000.0
+[2026-02-20 22:34:26] [INFO    ] [bot.client] BinanceClient initialised (base_url=https://testnet.binancefuture.com)
+[2026-02-20 22:34:26] [INFO    ] [bot.orders] STOP-LIMIT order | BUY BTCUSDT qty=1.000000 stopPrice=49000.0000 limitPrice=100000.0000
+[2026-02-20 22:34:26] [INFO    ] [bot.client] Placing order | symbol=BTCUSDT side=BUY type=STOP qty=1.0
+[2026-02-20 22:34:26] [DEBUG   ] [bot.client] → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'timeInForce': 'GTC', 'quantity': 1.0, 'price': 100000.0, 'stopPrice': 49000.0, 'timestamp': 1771607066398, 'recvWindow': 5000}
+[2026-02-20 22:34:26] [DEBUG   ] [urllib3.connectionpool] Starting new HTTPS connection (1): testnet.binancefuture.com:443
+[2026-02-20 22:34:27] [DEBUG   ] [urllib3.connectionpool] https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/11" 401 69
+[2026-02-20 22:34:27] [DEBUG   ] [bot.client] ← POST https://testnet.binancefuture.com/fapi/v1/order | status=401 | body={"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:34:27] [ERROR   ] [bot.client] HTTP error 401 for https://testnet.binancefuture.com/fapi/v1/order: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:34:27] [ERROR   ] [server] HTTP 401 from Binance: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:34:28] [INFO    ] [server] API /order | BUY BTCUSDT STOP qty=1.0 price=100000.0 stop=49000.0
+[2026-02-20 22:34:28] [INFO    ] [bot.client] BinanceClient initialised (base_url=https://testnet.binancefuture.com)
+[2026-02-20 22:34:28] [INFO    ] [bot.orders] STOP-LIMIT order | BUY BTCUSDT qty=1.000000 stopPrice=49000.0000 limitPrice=100000.0000
+[2026-02-20 22:34:28] [INFO    ] [bot.client] Placing order | symbol=BTCUSDT side=BUY type=STOP qty=1.0
+[2026-02-20 22:34:28] [DEBUG   ] [bot.client] → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'timeInForce': 'GTC', 'quantity': 1.0, 'price': 100000.0, 'stopPrice': 49000.0, 'timestamp': 1771607068480, 'recvWindow': 5000}
+[2026-02-20 22:34:28] [DEBUG   ] [urllib3.connectionpool] Starting new HTTPS connection (1): testnet.binancefuture.com:443
+[2026-02-20 22:34:29] [DEBUG   ] [urllib3.connectionpool] https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/11" 401 69
+[2026-02-20 22:34:29] [DEBUG   ] [bot.client] ← POST https://testnet.binancefuture.com/fapi/v1/order | status=401 | body={"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:34:29] [ERROR   ] [bot.client] HTTP error 401 for https://testnet.binancefuture.com/fapi/v1/order: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:34:29] [ERROR   ] [server] HTTP 401 from Binance: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:37:19] [INFO    ] [server] API /order | BUY BTCUSDT STOP qty=1.0 price=100000.0 stop=49000.0
+[2026-02-20 22:37:19] [INFO    ] [bot.client] BinanceClient initialised (base_url=https://testnet.binancefuture.com)
+[2026-02-20 22:37:19] [INFO    ] [bot.orders] STOP-LIMIT order | BUY BTCUSDT qty=1.000000 stopPrice=49000.0000 limitPrice=100000.0000
+[2026-02-20 22:37:19] [INFO    ] [bot.client] Placing order | symbol=BTCUSDT side=BUY type=STOP qty=1.0
+[2026-02-20 22:37:19] [DEBUG   ] [bot.client] → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'timeInForce': 'GTC', 'quantity': 1.0, 'price': 100000.0, 'stopPrice': 49000.0, 'timestamp': 1771607239079, 'recvWindow': 5000}
+[2026-02-20 22:37:19] [DEBUG   ] [urllib3.connectionpool] Starting new HTTPS connection (1): testnet.binancefuture.com:443
+[2026-02-20 22:37:19] [DEBUG   ] [urllib3.connectionpool] https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/11" 401 69
+[2026-02-20 22:37:19] [DEBUG   ] [bot.client] ← POST https://testnet.binancefuture.com/fapi/v1/order | status=401 | body={"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:37:19] [ERROR   ] [bot.client] HTTP error 401 for https://testnet.binancefuture.com/fapi/v1/order: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+[2026-02-20 22:37:19] [ERROR   ] [server] HTTP 401 from Binance: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
